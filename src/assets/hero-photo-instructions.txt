@@ -1,0 +1,13 @@
+Place your uploaded portrait image here so the site uses it automatically:
+
+1) Save the uploaded file to this path in the project:
+   src/assets/hero-photo.jpg
+
+2) Recommended: crop to a tall portrait (approx 3:4) and export as JPEG or PNG.
+   - Width ~1200px is good for large displays; smaller works too.
+
+3) Restart the dev server if it was running (Vite usually picks up new assets, but restart if needed):
+
+   npm run dev
+
+If you want, I can add the file for you — upload it again and I will place it at `src/assets/hero-photo.jpg` automatically.

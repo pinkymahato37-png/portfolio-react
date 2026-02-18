@@ -1,0 +1,21 @@
+# Requirements Reference
+# Note: This is a Node.js/React project, not Python
+# Dependencies are managed in package.json
+
+# Node.js Runtime: v18+ or v20+
+# NPM: v9+
+
+# Main Dependencies:
+# - react@^18.2.0
+# - react-dom@^18.2.0
+
+# Dev Dependencies:
+# - vite@^5.0.0
+
+# To install all dependencies, run:
+# npm install
+
+# To build for production, run:
+# npm run build
+
+# The built files will be in the 'dist' folder

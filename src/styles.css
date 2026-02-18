@@ -1,0 +1,95 @@
+.root{--bg:#000;--card:#0b0b0b;--muted:#ffd97a;--accent:#ffd400}
+:root{--bg:#efe7ff;--card:#06060a;--muted:#cbb7ff;--accent:#7c4dff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%}
+.body-plain{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;line-height:1.6}
+body{background:linear-gradient(180deg,#efe7ff 0%, #d6c3ff 100%);color:#fff}
+.container{max-width:960px;margin:0 auto;padding:32px}
+.hero{padding:48px 0;text-align:center}
+.avatar{width:96px;height:96px;border-radius:50%;display:block;margin:0 auto 12px;border:3px solid var(--accent);background:linear-gradient(180deg,rgba(255,212,0,0.06),transparent)}
+.name{font-size:2.2rem;margin-bottom:8px;color:var(--accent)}
+.tag{color:var(--muted);margin-bottom:12px}
+.nav a{color:var(--muted);margin:0 8px;text-decoration:none}
+.section{margin:40px 0;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:8px;border:1px solid rgba(255,212,0,0.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);padding:16px;border-radius:8px;border:1px solid rgba(255,255,255,0.02)}
+.project-img{width:100%;height:140px;object-fit:cover;border-radius:6px;margin-bottom:8px;background:#111}
+.muted{color:var(--muted)}
+.contact-form{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.contact-form input,.contact-form textarea{padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:#070707;color:inherit}
+.contact-form button{background:var(--accent);color:#000; padding:10px;border-radius:6px;border:none;cursor:pointer}
+.footer{text-align:center;color:var(--muted);margin-top:24px}
+
+/* Background & animated orbs */
+.bg-wrap{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.gradient-layer{position:absolute;inset:0;background:radial-gradient(circle at 10% 20%, rgba(255,212,0,0.04), transparent 10%), radial-gradient(circle at 90% 40%, rgba(255,212,0,0.03), transparent 12%), linear-gradient(180deg, rgba(20,20,20,0.6), rgba(0,0,0,0.8));filter:blur(20px);transform:translateZ(0);mix-blend-mode:screen}
+.bg-orbs{position:absolute;inset:0;width:120%;height:120%;transform:translate(-10%,-10%);opacity:0.9}
+.orb{transform-origin:center;animation:float 8s ease-in-out infinite}
+.orb.o2{animation-duration:10s;animation-delay:0.5s}
+.orb.o3{animation-duration:12s;animation-delay:1s}
+.orb.o4{animation-duration:14s;animation-delay:0.2s}
+@keyframes float{0%{transform:translateY(0) translateX(0) scale(1)}50%{transform:translateY(-18px) translateX(8px) scale(1.04)}100%{transform:translateY(0) translateX(0) scale(1)}}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(12px);transition:transform 520ms cubic-bezier(.2,.9,.2,1),opacity 420ms ease}
+.reveal.in-view{opacity:1;transform:none}
+
+/* Card hover shadow and accent */
+.card{position:relative;z-index:1;transition:box-shadow 220ms ease, transform 220ms ease}
+.card:hover{box-shadow:0 18px 40px rgba(0,0,0,0.6)}
+
+/* Ensure content sits above background */
+.container{position:relative;z-index:2}
+
+/* Small responsive tweaks */
+@media (max-width:600px){
+	.hero{padding:28px 8px}
+	.name{font-size:1.6rem}
+}
+
+/* Hero card like reference image */
+.hero-card{max-width:1100px;margin:44px auto;padding:36px;border-radius:22px;background:linear-gradient(180deg,#07070b,#06060a);box-shadow:0 30px 60px rgba(6,6,10,0.6);position:relative;overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{color:rgba(255,255,255,0.95);font-weight:700}
+.hero-nav a{color:rgba(255,255,255,0.78);margin-left:18px;text-decoration:none;font-weight:600}
+.hero-grid{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center}
+.hero-left{text-align:left;padding:8px}
+.hero-title{font-size:2.4rem;line-height:1.02;margin-bottom:8px;color:#fff}
+.hero-sub{color:var(--accent);font-weight:800;margin-bottom:14px}
+.hero-desc{color:rgba(255,255,255,0.78);max-width:52ch;margin-bottom:18px}
+.hero-ctas{display:flex;gap:12px;margin-bottom:18px}
+.btn{padding:10px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);cursor:pointer;font-weight:600}
+.btn.primary{background:var(--accent);color:#0b0611;border:none}
+.btn.ghost{background:transparent;color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.05)}
+.hero-socials{display:flex;gap:12px;color:#7fd1ff}
+.hero-socials a{color:inherit;text-decoration:none;font-size:18px}
+
+.hero-right{display:flex;justify-content:center}
+.portrait-wrap{width:360px;height:360px;position:relative;border-radius:14px;overflow:visible;background:transparent;display:flex;align-items:center;justify-content:center}
+.portrait{width:320px;height:340px;object-fit:cover;display:block;border-radius:6px;box-shadow:0 30px 80px rgba(124,77,255,0.22)}
+.portrait-blur{position:absolute;left:50%;top:55%;width:480px;height:380px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at center, rgba(124,77,255,0.36) 0%, rgba(124,77,255,0.12) 22%, transparent 45%);filter:blur(28px);pointer-events:none}
+
+.card-glow{position:absolute;left:40px;right:40px;bottom:-40px;height:220px;background:radial-gradient(closest-side, rgba(124,77,255,0.06), transparent 40%);filter:blur(40px);pointer-events:none}
+
+/* Vertical socials on the left */
+.side-socials{position:absolute;left:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;z-index:3}
+.side-socials a{width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,0.04);color:rgba(255,255,255,0.8);text-decoration:none}
+
+/* Centered nav across top inside card */
+.hero-top{position:relative;display:block;padding-bottom:8px}
+.hero-nav{position:absolute;left:50%;top:6px;transform:translateX(-50%);display:flex;gap:18px}
+.hero-top .brand{position:absolute;left:22px;top:6px}
+.hero-top .resume{position:absolute;right:22px;top:6px;color:rgba(255,255,255,0.7);font-size:13px}
+
+@media (max-width:960px){
+	.hero-grid{grid-template-columns:1fr 300px}
+	.portrait-wrap{width:300px;height:260px}
+}
+
+@media (max-width:720px){
+	.hero-card{padding:22px;border-radius:14px}
+	.hero-grid{grid-template-columns:1fr}
+	.hero-right{order:-1;margin-bottom:12px}
+	.portrait-wrap{width:100%;height:220px}
+	.hero-title{font-size:1.6rem}
+}
